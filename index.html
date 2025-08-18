@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AI Meeting Summarizer</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    label { display:block; margin: 8px 0 4px; font-weight: 600; }
+    textarea, input[type="text"], input[type="email"] { width: 100%; padding: 10px; border:1px solid #ccc; border-radius:8px; font-size: 14px; }
+    textarea { min-height: 140px; }
+    .row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .actions { display:flex; gap: 10px; flex-wrap: wrap; }
+    button { padding:10px 14px; border-radius:8px; border:1px solid #ccc; background:#f7f7f7; cursor:pointer; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .small { font-size: 12px; color:#666; }
+    .muted { color:#666; }
+    .editable { outline: 1px dashed #aaa; border-radius: 8px; padding: 10px; min-height: 160px; }
+    .hidden { display:none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+  </style>
+</head>
+<body>
+  <h1>AI Meeting Summarizer</h1>
+  <p class="muted small">Upload a transcript, add an instruction, generate a summary, edit it, then share via email.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="transcriptFile">Upload Transcript (.txt)</label>
+        <input id="transcriptFile" type="file" accept=".txt"/>
+        <p class="small">Or paste text below:</p>
+        <label for="transcriptText">Transcript Text</label>
+        <textarea id="transcriptText" placeholder="Paste meeting or call transcript here..."></textarea>
+      </div>
+      <div>
+        <label for="instruction">Custom Instruction (optional)</label>
+        <input id="instruction" type="text" placeholder="e.g., Summarize in bullet points for executives; highlight action items."/>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnGenerate">Generate Summary</button>
+      <span id="modelTag" class="small mono"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Summary (Editable)</h3>
+    <div id="summary" class="editable" contenteditable="true" spellcheck="true"></div>
+    <div class="actions">
+      <button id="btnCopy">Copy</button>
+      <button id="btnDownload">Download .md</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Share via Email</h3>
+    <label for="emailTo">To (comma-separated)</label>
+    <input id="emailTo" type="email" placeholder="alice@example.com, bob@example.com"/>
+    <label for="emailSubject">Subject</label>
+    <input id="emailSubject" type="text" value="Meeting Summary"/>
+    <div class="actions">
+      <button id="btnSend">Send Email</button>
+      <span id="emailStatus" class="small"></span>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
